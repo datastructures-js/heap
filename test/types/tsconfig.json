@@ -1,0 +1,12 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "noEmit": true,
+    "target": "es2015",
+    "module": "commonjs",
+    "types": []
+  },
+  "files": [
+    "consumer.ts"
+  ]
+}

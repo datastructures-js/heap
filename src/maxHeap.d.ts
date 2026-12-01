@@ -4,7 +4,10 @@ export interface IGetCompareValue<T> {
   (value: T): number | string;
 }
 
-export class MaxHeap<T> extends Heap<T> {
+// The instance API is inherited, while static factories take a value extractor.
+export interface MaxHeap<T> extends Heap<T> {}
+
+export class MaxHeap<T> {
   constructor(getCompareValue?: IGetCompareValue<T>, values?: T[]);
   insert(value: T): MaxHeap<T>;
   push(value: T): MaxHeap<T>;
