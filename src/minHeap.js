@@ -89,7 +89,7 @@ class MinHeap extends Heap {
    * @returns {boolean}
    */
   static isHeapified(values, getCompareValue) {
-    return new MinHeap(getCompareValue, values).isValid();
+    return Heap.isHeapified(values, getMinCompare(getCompareValue));
   }
 }
 

@@ -89,7 +89,7 @@ class MaxHeap extends Heap {
    * @returns {boolean}
    */
   static isHeapified(values, getCompareValue) {
-    return new MaxHeap(getCompareValue, values).isValid();
+    return Heap.isHeapified(values, getMaxCompare(getCompareValue));
   }
 }
 

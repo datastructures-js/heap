@@ -1,5 +1,7 @@
 const { expect } = require('chai');
 const { Heap } = require('../src/heap');
+const { MinHeap } = require('../src/minHeap');
+const { MaxHeap } = require('../src/maxHeap');
 
 describe('Heap', () => {
   const numComparator = (a, b) => a.id - b.id;
@@ -148,6 +150,22 @@ describe('Heap', () => {
   });
 
   describe('isHeapified', () => {
+    it('rejects a violation below the root without changing the array', () => {
+      const values = [1, 4, 3, 2];
+      expect(Heap.isHeapified(values, (a, b) => a - b)).to.equal(false);
+      expect(values).to.eql([1, 4, 3, 2]);
+    });
+
+    it('checks the given order with min and max value selectors', () => {
+      const values = [{ id: 2 }, { id: 1 }];
+      const getId = (value) => value.id;
+      expect(MinHeap.isHeapified(values, getId)).to.equal(false);
+      expect(MaxHeap.isHeapified(values, getId)).to.equal(true);
+      expect(MaxHeap.isHeapified([1, 2])).to.equal(false);
+      expect(MinHeap.isHeapified([1, 2])).to.equal(true);
+      expect(values).to.eql([{ id: 2 }, { id: 1 }]);
+    });
+
     it('checks if a list is min-heapified', () => {
       const heapifiedValues = [
         { id: 20 },
