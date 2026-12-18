@@ -415,7 +415,12 @@ class Heap {
    * @returns {boolean}
    */
   static isHeapified(values, compare) {
-    return new Heap(compare, values).isValid();
+    // Passing values to the constructor would heapify them before validation.
+    const heap = new Heap(compare);
+    if (Array.isArray(values)) {
+      heap._nodes = values;
+    }
+    return heap.isValid();
   }
 }
 
